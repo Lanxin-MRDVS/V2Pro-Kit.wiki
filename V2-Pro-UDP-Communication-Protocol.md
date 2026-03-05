@@ -1,4 +1,4 @@
-# V2PRO UDP Communication Protocol
+# V2 Pro UDP Communication Protocol
 
 ---
 
@@ -22,12 +22,12 @@
 
 ---
 
-V2PRO supports client communication via UDP. You can configure the target device's IP and port settings through the web interface:
+V2 Pro supports client communication via UDP. You can configure the target device's IP and port settings through the web interface:
 
 - `portCode`: Target device listening port
 - `portName`: Target device IP address
 
-The V2PRO unit listens for incoming messages on port 8001.
+The V2 Pro unit listens for incoming messages on port 8001.
 
 ## 1.1 Data Format Specifications
 
@@ -294,7 +294,7 @@ V2 supports 6 odometer types (0-5), configurable via the WEB interface:
 | Byte 23      | `TIMESTAMP_0` |
 | Byte 24      | `Check`       |
 
-**Once relocation is successful, V2PRO will continuously transmit the localization frame.**
+**Once relocation is successful, V2 Pro will continuously transmit the localization frame.**
 
 **Note:** Both`X` `Y`and`Theta`are transmitted as 4-byte (32-bit) integers.
 
