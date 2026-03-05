@@ -1,6 +1,6 @@
-# MRDVS V2 Pro HTTP Communication Protocol
+# V2 Pro HTTP Communication Protocol
 
-The V2PRO supports HTTP (POST, GET) protocols for mapping, map switching, relocalization, real-time location tracking, map upload/download, and other functions.
+The V2 PRO supports HTTP (POST, GET) protocols for mapping, map switching, relocalization, real-time location tracking, map upload/download, and other functions.
 
 ---
 
