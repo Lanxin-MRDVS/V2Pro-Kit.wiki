@@ -1,9 +1,9 @@
-Welcome to the V2Pro-Kit wiki!
+Welcome to the V2 Pro Kit wiki!
 
-V2PRO HTTP Communication Protocol
+V2 Pro HTTP Communication Protocol
 
-V2PRO UDP Communication Protocol
+V2 Pro UDP Communication Protocol
 
-V2PRO ROS1 Interface
+V2 Pro ROS1 Interface
 
-V2PRO ROS2 Interface
+V2 Pro ROS2 Interface
