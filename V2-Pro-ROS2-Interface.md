@@ -1,6 +1,6 @@
 # V2 Pro ROS2 Interface Documentation
 
-V2 Pro provides a ROS2 demo package `lx_camera_ros`. The following interface specifications and usage guidelines reference this demo program. Note that most of ROS2 interfaces correspond one-to-one with ROS1 interfaces.
+V2 Pro provides a ROS2 demo package `lx_camera_ros2_ws`. The following interface specifications and usage guidelines reference this demo program. Note that most of ROS2 interfaces correspond one-to-one with ROS1 interfaces.
 
 ---
 
@@ -65,7 +65,7 @@ Download the source code from the [official libzip website](https://libzip.org/d
 
 #### 3. Build the ROS2 Package
 
-Navigate to the `/lx_camera_ros` directory and run:
+Navigate to the `/lx_camera_ros2_ws` directory and run:
 
 ```bash
 ./build.sh  # For ROS2 versions
@@ -414,7 +414,7 @@ bool result      # Operation result: true = success, false = failure
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_Mapping_srv lx_camera_ros/srv/LxMapping "{
+ros2 service call /LxCamera_Mapping_srv lx_camera_ros2_ws/srv/LxMapping "{
   status: true,
   mapname: 'test_map'
 }"
@@ -437,7 +437,7 @@ bool state          # Exit mapping state: true = success, false = failure
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_ExitMapping_srv lx_camera_ros/srv/LxCameraExitMappingSrv "{
+ros2 service call /LxCamera_ExitMapping_srv lx_camera_ros2_ws/srv/LxCameraExitMappingSrv "{
   exit_mapping: true
 }"
 ```
@@ -462,7 +462,7 @@ bool result       # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_IncMapping_srv lx_camera_ros/srv/LxCameraMappingSrv "{
+ros2 service call /LxCamera_IncMapping_srv lx_camera_ros2_ws/srv/LxCameraMappingSrv "{
   status: true,
   mapname: 'test_map'
 }"
@@ -487,7 +487,7 @@ bool result        # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_UploadReloc_srv lx_camera_ros/srv/LxUploadReloc "{
+ros2 service call /LxCamera_UploadReloc_srv lx_camera_ros2_ws/srv/LxUploadReloc "{
   pose: {
     header: {
       stamp: {
@@ -540,7 +540,7 @@ bool result       # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_SwitchMap_srv lx_camera_ros/srv/LxSwitchMap "{
+ros2 service call /LxCamera_SwitchMap_srv lx_camera_ros2_ws/srv/LxSwitchMap "{
   mapname: 'target_map_name'
 }"
 ```
@@ -564,7 +564,7 @@ string map_name        # Current active map name
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
+ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros2_ws/srv/LxGetmapname "{
   get_cur_mapname: true
 }"
 ```
@@ -586,7 +586,7 @@ string[] map_list   # Array of available map names
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_GetMapList_srv lx_camera_ros/srv/LxGetmaplist "{
+ros2 service call /LxCamera_GetMapList_srv lx_camera_ros2_ws/srv/LxGetmaplist "{
   get_map_list: true
 }"
 ```
@@ -608,7 +608,7 @@ bool result       # Deletion success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_EraseMap_srv lx_camera_ros/srv/LxCameraEraseMapSrv "{
+ros2 service call /LxCamera_EraseMap_srv lx_camera_ros2_ws/srv/LxCameraEraseMapSrv "{
   map_name: 'test_map_name'
 }"
 ```
@@ -631,7 +631,7 @@ bool result        # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_DownloadMap_srv lx_camera_ros/srv/LxCameraDownloadMapSrv "{
+ros2 service call /LxCamera_DownloadMap_srv lx_camera_ros2_ws/srv/LxCameraDownloadMapSrv "{
   mapname: 'target_map_name',
   save_path: '/home/fr1511b/TEST_Path'
 }"
@@ -655,7 +655,7 @@ bool result        # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_DownloadHeatMap_srv lx_camera_ros/srv/LxCameraDownloadMapSrv "{
+ros2 service call /LxCamera_DownloadHeatMap_srv lx_camera_ros2_ws/srv/LxCameraDownloadMapSrv "{
   map_name: 'test_map_name',
   save_path: '/home/fr1511b/TEST_Path'
 }"
