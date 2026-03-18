@@ -66,7 +66,7 @@ Download the source code from the [official libzip website](https://libzip.org/d
 
 #### 3. Build the ROS Package
 
-Navigate to the `/V2-ROS-SDK-service` directory (same level as `/src`) and run:
+Navigate to the `/V2_ROS_SDK` directory (same level as `/src`) and run:
 
 ```bash
 catkin_make
