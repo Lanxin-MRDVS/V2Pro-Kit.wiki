@@ -8,9 +8,10 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
 
 1. [Environment Setup and Compilation](#environment-setup-and-compilation)
    - [Prerequisites](#prerequisites)
-     - [1. Install Qt5](#1-install-qt5)
-     - [2. Install libzip](#2-install-libzip)
-     - [3. Build the ROS Package](#3-build-the-ros-package)
+     - [1. System Requirements](#1-system-requirements)
+     - [2. Install Qt5](#2-install-qt5)
+     - [3. Install libzip](#3-install-libzip)
+     - [4. Build the ROS Package](#4-build-the-ros-package)
 2. [Execution](#execution)
 3. [ROS Topic Interfaces](#ros-topic-interfaces)
    - [Mapping Phase](#mapping-phase)
@@ -51,7 +52,11 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
 
 ### Prerequisites
 
-#### 1. Install Qt5
+#### 1. System Requirements
+
+This SDK requires Ubuntu 18.03 LTS or later to run properly.
+
+#### 2. Install Qt5
 
 Ensure Qt5 is installed on your computer. The compilation requires Qt5 Core and Network modules.
 
@@ -60,11 +65,11 @@ Ensure Qt5 is installed on your computer. The compilation requires Qt5 Core and 
 sudo apt install qtbase5-dev qtbase5-dev-tools libqt5network5
 ```
 
-#### 2. Install libzip
+#### 3. Install libzip
 
 Download the source code from the [official libzip website](https://libzip.org/download/), then compile according to the official tutorial.
 
-#### 3. Build the ROS Package
+#### 4. Build the ROS Package
 
 Navigate to the `/V2_ROS_SDK` directory (same level as `/src`) and run:
 
