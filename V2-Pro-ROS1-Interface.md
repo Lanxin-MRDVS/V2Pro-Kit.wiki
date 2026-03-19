@@ -54,7 +54,7 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
 
 #### 1. System Requirements
 
-This SDK requires Ubuntu 18.03 LTS or later to run properly.
+The SDK requires Ubuntu 18.03 LTS or later to run properly.
 
 #### 2. Install Qt5
 
