@@ -1,7 +1,6 @@
 Welcome to the V2 Pro Kit wiki!
 
 V2 Pro HTTP Communication Protocol
-
 [Link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/wiki/V2-Pro-HTTP-Communication-Protocol)
 
 V2 Pro UDP Communication Protocol
