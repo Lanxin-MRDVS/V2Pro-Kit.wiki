@@ -1,6 +1,6 @@
 # V2 Pro ROS1 Interface Documentation
 
-V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases) file name `v2_ros_sdk.zip`. The following interface specifications and usage guidelines reference this demo program.
+V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases) file name `V2_ROS_SDK.zip`. The following interface specifications and usage guidelines reference this demo program.
 
 ---
 
