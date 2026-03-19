@@ -1,6 +1,6 @@
 # V2 Pro ROS2 Interface Documentation
 
-V2 Pro provides a ROS2 demo package `lx_camera_ros2_ws`. The following interface specifications and usage guidelines reference this demo program. Note that most of ROS2 interfaces correspond one-to-one with ROS1 interfaces.
+V2 Pro provides a ROS2 demo package `lx_camera_ros2_ws`, [download link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases) file name `lx_camera_ros2_ws.zip `. The following interface specifications and usage guidelines reference this demo program. Note that most of ROS2 interfaces correspond one-to-one with ROS1 interfaces.
 
 ---
 
