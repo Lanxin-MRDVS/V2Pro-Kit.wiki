@@ -11,3 +11,6 @@ V2 Pro ROS1 Interface
 
 V2 Pro ROS2 Interface
 [Link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/wiki/V2-Pro-ROS2-Interface)
+
+Relocalization QR Code Deployment
+[Link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/wiki/Relocalization-QR-Code-Deployment)
