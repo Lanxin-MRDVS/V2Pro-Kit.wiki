@@ -12,6 +12,7 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
      - [2. Install Qt5](#2-install-qt5)
      - [3. Install libzip](#3-install-libzip)
      - [4. Build the ROS Package](#4-build-the-ros-package)
+     - [5. Network Configuration](#5-network-configuration)
 2. [Execution](#execution)
 3. [ROS Topic Interfaces](#ros-topic-interfaces)
    - [Mapping Phase](#mapping-phase)
@@ -76,6 +77,40 @@ Navigate to the `/V2_ROS_SDK` directory (same level as `/src`) and run:
 ```bash
 catkin_make
 ```
+
+#### 5. Network Configuration
+
+To establish ROS communication between the host machine and the camera, configure the IP addresses on both endpoints:
+
+**Host Machine Setup**
+
+Configure the target device IP in the ROS parameter file:
+
+```bash
+cd ~/V2_ROS_SDK/config/ # The ROS SDK path
+vim lx_localization_params.yaml
+```
+
+Set the device connection parameters:
+
+```yaml
+ip: "192.168.100.xxx"    # Device IP address
+port: "8001"             # Device ROS port
+```
+
+**Device Web Interface Setup**
+
+Configure the host machine IP on the camera:
+
+1. Access the web portal: `http://192.168.199.xxx:9998/#/vehicle/monitor`
+2. Navigate to menu **Parameter Config** → **Device Config** → **Driver**
+3. Enter the host machine network details:
+   - **portCode**: `8987`
+   - **portName**: `192.168.100.xxx` (Host PC IP address)
+
+> **Important:** The `portName` field must contain your **host computer's IP address**, not the device IP.
+
+**Verification:** Ensure both devices are on the same subnet and the configured ports are open in your firewall settings.
 
 ---
 
