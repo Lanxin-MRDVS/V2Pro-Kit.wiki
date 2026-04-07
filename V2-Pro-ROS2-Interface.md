@@ -11,6 +11,7 @@ V2 Pro provides a ROS2 demo package `lx_camera_ros2_ws`, [download link](https:/
      - [1. Install Qt5](#1-install-qt5)
      - [2. Install libzip](#2-install-libzip)
      - [3. Build the ROS2 Package](#3-build-the-ros2-package)
+     - [4. Network Configuration](#4-network-configuration)
 2. [Execution](#execution)
 3. [ROS2 Topic Interfaces](#ros2-topic-interfaces)
    - [Mapping Phase](#mapping-phase)
@@ -70,6 +71,40 @@ Navigate to the `/lx_camera_ros2_ws` directory and run:
 ```bash
 ./build.sh  # For ROS2 versions
 ```
+
+### 4. Network Configuration
+
+To establish ROS communication between the host machine and the camera, configure the IP addresses on both endpoints:
+
+**Host Machine Setup**
+
+Configure the target device IP in the ROS parameter file:
+
+```bash
+cd ~/lx_camera_ros2_ws/config/ # The ROS SDK path
+vim lx_localization_params.yaml
+```
+
+Set the device connection parameters:
+
+```yaml
+ip: "192.168.100.xxx"    # Device IP address
+port: "8001"             # Device ROS port
+```
+
+**Device Web Interface Setup**
+
+Configure the host machine IP on the camera:
+
+1. Access the web portal: `http://192.168.199.xxx:9998/#/vehicle/monitor`
+2. Navigate to menu **Parameter Config** → **Device Config** → **Driver**
+3. Enter the host machine network details:
+   - **portCode**: `8987`
+   - **portName**: `192.168.100.xxx` (Host PC IP address)
+
+> **Important:** The `portName` field must contain your **host computer's IP address**, not the device IP.
+
+**Verification:** Ensure both devices are on the same subnet and the configured ports are open in your firewall settings.
 
 ---
 
