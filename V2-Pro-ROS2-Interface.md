@@ -45,6 +45,14 @@ V2 Pro provides a ROS2 demo package `lx_camera_ros2_ws`, [download link](https:/
      - [Delete Map](#delete-map)
      - [Download Map](#download-map)
      - [Download Heatmap](#download-heatmap)
+5. [External Sensor Configuration Guide](#external-sensor-configuration-guide)
+   - [Prerequisites: Time Synchronization](#prerequisites-time-synchronization)
+   - [1. External LiDAR Configuration](#1-external-lidar-configuration)
+     - [Setup Instructions](#setup-instructions)
+     - [Verification](#verification)
+   - [2. External Odometry Configuration](#2-external-odometry-configuration)
+     - [Web Interface Setup](#web-interface-setup)
+     - [Technical Requirements](#technical-requirements)
 
 ---
 
@@ -739,3 +747,66 @@ ros2 service call /LxCamera_DownloadHeatMap_srv lx_camera_ros2_ws/srv/LxCameraDo
   save_path: '/home/fr1511b/TEST_Path'
 }"
 ```
+
+---
+
+## External Sensor Configuration Guide
+
+#### Prerequisites: Time Synchronization
+
+Before using external sensors, ensure time synchronization between the camera and host machine:
+
+- **Option A:** Start the ROS node before launching the camera
+- **Option B:** Compile the official synchronization program and add it to system startup
+
+---
+
+### 1. External LiDAR Configuration
+
+#### Setup Instructions
+
+1. **Access the camera via SSH**
+   
+   - Username: `fr1511b`
+   - Password: `admin1234`
+2. **Edit the configuration file**
+   
+   ```bash
+   vim /home/fr1511b/hontai/params/config_FL21500HAF.ini
+   ```
+3. **Configure external LiDAR input**
+   
+   - Locate the `[Laser1]` configuration section
+   - Change the `protocol` parameter to `UDP` (default is `Rich` type)
+4. **Reboot the camera** to apply changes
+
+#### Verification
+
+Run the ROS test script:
+
+```bash
+python3 /test/testLaser.py
+```
+
+**Success Indicator:** Laser point cloud reappears in the camera web interface
+
+> **Note:** UDP mode utilizes external timestamps. Ensure the time synchronization prerequisites described above are met.
+
+---
+
+### 2. External Odometry Configuration
+
+#### Web Interface Setup
+
+Access the camera web interface and navigate to **Parameter Config → Device Config → Driver → 1**:
+
+| Parameter | Value | Description |
+|-----------|-------|-------------|
+| `odomType` | `1` | ROS standard odometry |
+| `odomType` | `6` | Laser odometry (default) |
+
+#### Technical Requirements
+
+- **Software Version:** Use the latest ROS SDK. Older versions may lack timestamp fields, causing runtime errors.
+- **Publish Rate:** Maintain ROS topic frequency at **≥ 33 Hz**
+- **Time Sync:** Only ROS odometry supports timestamp parsing. Ensure internal camera time synchronization is enabled.
