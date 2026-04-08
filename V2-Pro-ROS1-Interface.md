@@ -13,6 +13,7 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
      - [3. Install libzip](#3-install-libzip)
      - [4. Build the ROS Package](#4-build-the-ros-package)
      - [5. Network Configuration](#5-network-configuration)
+     - [6. Communication Testing](#6-communication-testing)
 2. [Execution](#execution)
 3. [ROS Topic Interfaces](#ros-topic-interfaces)
    - [Mapping Phase](#mapping-phase)
