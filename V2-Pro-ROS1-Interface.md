@@ -135,6 +135,8 @@ rosrun lx_camera_ros lx_camera_ros_node
 
 ## ROS Topic Interfaces
 
+> **Recommendation:** Prefer services over topics when both interfaces are available in ROS.
+
 ### Mapping Phase
 
 | Interface            | Description                           |
