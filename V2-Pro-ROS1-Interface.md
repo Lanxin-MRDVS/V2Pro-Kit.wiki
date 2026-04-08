@@ -47,6 +47,14 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
      - [Delete Map](#delete-map)
      - [Download Map](#download-map)
      - [Download Heatmap](#download-heatmap)
+5. [External Sensor Configuration Guide](#external-sensor-configuration-guide)
+   - [Prerequisites: Time Synchronization](#prerequisites-time-synchronization)
+   - [1. External LiDAR Configuration](#1-external-lidar-configuration)
+     - [Setup Instructions](#setup-instructions)
+     - [Verification](#verification)
+   - [2. External Odometry Configuration](#2-external-odometry-configuration)
+     - [Web Interface Setup](#web-interface-setup)
+     - [Technical Requirements](#technical-requirements)
 
 ---
 
