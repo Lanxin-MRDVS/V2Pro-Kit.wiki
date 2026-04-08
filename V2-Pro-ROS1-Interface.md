@@ -112,6 +112,47 @@ Configure the host machine IP on the camera:
 
 **Verification:** Ensure both devices are on the same subnet and the configured ports are open in your firewall settings.
 
+#### 6. Communication Testing
+
+**Verify Camera-to-Host Connectivity**
+
+1. Launch the ROS node:
+   
+   ```bash
+   cd <ROS_SDK_PATH>
+   ./start.sh
+   ```
+2. Confirm successful connection by checking for periodic status messages:
+   
+   ```text
+   [lx_localization_node-1] capacity_status: 0.906183
+   [lx_localization_node-1] capacity_status: 0.906184
+   [lx_localization_node-1] capacity_status: 0.906185
+   ```
+   
+   > Continuous `capacity_status` logs indicate the camera is successfully streaming data to the host.
+
+**Verify Host-to-Camera Connectivity**
+
+Send a test command via service call:
+
+```bash
+source install/setup.bash
+ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
+    get_cur_mapname: true
+}"
+requester: making request: lx_camera_ros.srv.LxGetmapname_Request(get_cur_mapname=True)
+```
+
+**Expected Response:**
+
+```text
+response:
+lx_camera_ros.srv.LxGetmapname_Response(mapname='map1')
+```
+
+A valid return value (e.g., `mapname='map1'`) confirms the host can successfully send commands to the camera.
+
 ---
 
 ## Execution
