@@ -138,7 +138,7 @@ Send a test command via service call:
 
 ```bash
 source install/setup.bash
-ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
+ros service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
     get_cur_mapname: true
 }"
 requester: making request: lx_camera_ros.srv.LxGetmapname_Request(get_cur_mapname=True)
