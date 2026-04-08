@@ -122,6 +122,7 @@ Launch the system:
 
 ## ROS2 Topic Interfaces
 
+> Prefer services over topics when both interfaces are available in ROS.
 > **Prerequisites for Testing:** Power on the camera (wait 30 seconds for the internal program to start), then launch the ROS2 SDK node.
 
 ### Mapping Phase
