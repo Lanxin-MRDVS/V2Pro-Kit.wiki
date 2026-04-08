@@ -769,3 +769,65 @@ bool result        # Operation success status
 rosservice call /lx_localization_node/LxCamera_DownloadHeatMap_srv "mapname: 'TEST_999'
 save_path: '/home/fr1511b/T/TEST'"
 ```
+
+---
+## External Sensor Configuration Guide
+
+#### Prerequisites: Time Synchronization
+
+Before using external sensors, ensure time synchronization between the camera and host machine:
+
+- **Option A:** Start the ROS node before launching the camera
+- **Option B:** Compile the official synchronization program and add it to system startup
+
+---
+
+### 1. External LiDAR Configuration
+
+#### Setup Instructions
+
+1. **Access the camera via SSH**
+   
+   - Username: `fr1511b`
+   - Password: `admin1234`
+2. **Edit the configuration file**
+   
+   ```bash
+   vim /home/fr1511b/hontai/params/config_FL21500HAF.ini
+   ```
+3. **Configure external LiDAR input**
+   
+   - Locate the `[Laser1]` configuration section
+   - Change the `protocol` parameter to `UDP` (default is `Rich` type)
+4. **Reboot the camera** to apply changes
+
+#### Verification
+
+Run the ROS test script:
+
+```bash
+python3 /test/testLaser.py
+```
+
+**Success Indicator:** Laser point cloud reappears in the camera web interface
+
+> **Note:** UDP mode utilizes external timestamps. Ensure the time synchronization prerequisites described above are met.
+
+---
+
+### 2. External Odometry Configuration
+
+#### Web Interface Setup
+
+Access the camera web interface and navigate to **Parameter Config → Device Config → Driver → 1**:
+
+| Parameter | Value | Description |
+|-----------|-------|-------------|
+| `odomType` | `1` | ROS standard odometry |
+| `odomType` | `6` | Laser odometry (default) |
+
+#### Technical Requirements
+
+- **Software Version:** Use the latest ROS SDK. Older versions may lack timestamp fields, causing runtime errors.
+- **Publish Rate:** Maintain ROS topic frequency at **≥ 33 Hz**
+- **Time Sync:** Only ROS odometry supports timestamp parsing. Ensure internal camera time synchronization is enabled.
