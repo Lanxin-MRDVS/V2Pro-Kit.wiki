@@ -115,7 +115,7 @@ Configure the host machine IP on the camera:
 
 **Verification:** Ensure both devices are on the same subnet and the configured ports are open in your firewall settings.
 
-#### 6. Communication Testing
+#### 5. Communication Testing
 
 **Verify Camera-to-Host Connectivity**
 
