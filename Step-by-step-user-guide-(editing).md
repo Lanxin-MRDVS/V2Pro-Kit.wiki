@@ -198,7 +198,7 @@ sudo reboot
 
 ---
 
-## 9. Start Mapping
+## 9. Mapping
 
 ### 9.1 Configure Laser and Top-View Camera Extrinsics
 
@@ -221,7 +221,9 @@ Click **Start Mapping**, then drive the AGV through the warehouse to complete th
 
 https://github.com/user-attachments/assets/2850237c-12d6-49d6-aab2-e6156388cafe
 
-Click Map Managerment, select map you need.
+Click **Map Managerment** and select the map you need.
 
-### Relocate
- Click Relocate
+### 9.3 Relocate
+Click Relocate. Use the mouse to roughly align the AGV's scan data with the map.
+
+https://github.com/user-attachments/assets/01d4cfae-93c1-4ae1-81d1-fb4f2cd19049
