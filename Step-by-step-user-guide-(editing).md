@@ -1,10 +1,8 @@
 ## 1. Install the software and prepare the SDK files.
 
-![Download](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/01.jpg)
-![Download](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/02.jpg)
-[https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases)
-
-[https://github.com/Lanxin-MRDVS/CameraSDK/releases](https://github.com/Lanxin-MRDVS/CameraSDK/releases)
+| ![Download](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/01.jpg) | ![Download](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/02.jpg) |
+| --- | --- |
+| [https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases) | [https://github.com/Lanxin-MRDVS/CameraSDK/releases](https://github.com/Lanxin-MRDVS/CameraSDK/releases) |
 
 Download the follow file, and install **MRDVS-2.4.60.260126-windows-installer.exe**
 
@@ -40,7 +38,7 @@ Update with two file:
 
 https://github.com/user-attachments/assets/662081ea-de8b-4210-b2b4-74dce7e43376
 
-SSH into your ROS node, upload **ros2_v2_1.1.2.zip** to your working directory, and extract the SDK.
+### 5.1 SSH into your ROS node, upload **ros2_v2_1.1.2.zip** to your working directory, and extract the SDK.
 ```bash
 # 1. SSH into the ROS node
 ssh user@ros-node-ip
@@ -52,7 +50,8 @@ scp ros2_v2_1.1.2.zip user@ros-node-ip:/home/user/ros2_ws/
 unzip ros2_v2_1.1.2.zip
 ```
 
-Set the V2 Pro IP Address in `lx_localization_params.yaml`
+### 5.2 Set IP (V2 Pro to ROS)
+Configuration file is `lx_localization_params.yaml`
 ```bash
 vim /home/user/ros2_ws/lx_camera_ros/config/lx_localization_params.yaml
 # Replace /home/user/ros2_ws/ with your actual workspace path.
@@ -62,8 +61,97 @@ vim /home/user/ros2_ws/lx_camera_ros/config/lx_localization_params.yaml
 ip: "192.168.100.201" # This is the V2 Pro IP address
 port: "8001" # default port
 ```
-Save `lx_localization_params.yaml` and setting ROS IP in V2 Pro web interface.
+Save `lx_localization_params.yaml`.
+
+### 5.3 Set IP (ROS to V2 Pro)
 
 Open browser, access http://[V2Pro_ip]:9998/
 ![alt](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/07.jpg)
 
+**Save and reboot V2 Pro. (Recommend: Power down and up)**
+
+### 5.4 Build
+
+https://github.com/user-attachments/assets/81e29434-1a19-42bc-aa8d-26e510071242
+
+Navigate to the ROS SDK directory and run the build script:
+
+```bash
+cd ~/ros2_ws/lx_camera_ros  # Adjust path as needed
+./build.sh
+```
+
+---
+
+## 6. Verify communication. (Option)
+
+### 6.1 Open two ROS terminals.
+
+### 6.2 In Terminal 1, run `./start.sh`.
+```bash
+cd ~/ros2_ws/lx_camera_ros  # Adjust path as needed
+./start.sh
+```
+https://github.com/user-attachments/assets/5883b92f-eb1f-4055-a906-bdb6feaeeedf
+
+### 6.3 In Terminal 2, run the following command:
+```bash
+cd ~/ros2_ws/lx_camera_ros  # Adjust path as needed
+source install/setup.bash
+
+ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
+  get_cur_mapname: true
+}"
+```
+
+**Expected output:**
+```bash
+response:
+lx_camera_ros.srv.LxGetmapname_Response(mapname='pf')
+```
+
+https://github.com/user-attachments/assets/eabd89c2-b683-4871-9fd3-d179678b6bd6
+
+> A returned map name indicates successful communication.
+
+---
+
+## 7. PTP Time Synchronization Setup
+
+https://github.com/user-attachments/assets/f05eb980-1868-4b34-a9aa-120d6347764e
+
+### 7.1 Establish SSH Connection
+
+Connect to the V2 Pro using the following default credentials:
+
+| **Parameter** | **Default Value** |
+| --------------------- | ------------------------- |
+| **IP Address**     | `192.168.100.201`   |
+| **Username**       | `fr1511b`           |
+| **Password**       | `admin1234`         |
+
+### 7.2 Deploy `receivePTP` Binary
+
+1. **Upload the file** from your local machine to the V2 Pro:
+```bash
+scp receivePTP fr1511b@192.168.100.201:/home/fr1511b/
+```
+2. **SSH into the V2 Pro** and grant execution permissions:
+```bash
+sudo chmod 777 /home/fr1511b/receivePTP
+```
+
+### 7.3 Configure Auto-Start on Boot
+
+To ensure time synchronization starts automatically when the device powers on, modify the system boot script:
+
+1. Edit the configuration file:
+```bash
+sudo vim /etc/rc.local
+```
+2. Insert the following line **before** the `sleep 20` command:
+```bash
+/home/fr1511b/receivePTP &
+```
+> **Note:** Ensure the `&` is included at the end of the command to run the process in the background, preventing it from blocking the rest of the boot sequence.
+3. **Reboot** V2 Pro and wait 60s.
