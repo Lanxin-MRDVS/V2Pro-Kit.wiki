@@ -217,6 +217,11 @@ For detailed parameter definitions, refer to the [Parameter Setting Interface](h
 
 ### 9.2 Start Mapping
 
-Click **Start Mapping**, then drive the AGV through the warehouse to complete the scan.
+Click **Start Mapping**, then drive the AGV through the warehouse to complete the scan. After complete, click **End Mapping**
 
 https://github.com/user-attachments/assets/2850237c-12d6-49d6-aab2-e6156388cafe
+
+Click Map Managerment, select map you need.
+
+### Relocate
+ Click Relocate
