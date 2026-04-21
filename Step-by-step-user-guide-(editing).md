@@ -66,7 +66,7 @@ Save `lx_localization_params.yaml`.
 ### 5.3 Set IP (ROS to V2 Pro)
 
 Open browser, access http://[V2Pro_ip]:9998/
-![alt](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/07.jpg)
+![set_ip](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/07.jpg)
 
 **Save and reboot V2 Pro. (Recommend: Power down and up)**
 
@@ -155,3 +155,68 @@ sudo vim /etc/rc.local
 ```
 > **Note:** Ensure the `&` is included at the end of the command to run the process in the background, preventing it from blocking the rest of the boot sequence.
 3. **Reboot** V2 Pro and wait 60s.
+
+---
+
+## 8. Option: Configure External LiDAR Input (For V2 Without Built-in LiDAR)
+
+Edit the configuration file:
+
+```bash
+vim /home/fr1511b/hontai/params/config_FL21500HAF.ini
+```
+
+In the `[Laser1]` section, set `protocol` according to your hardware setup:
+
+| Value | Description |
+|-------|-------------|
+| `Rich` | Built-in LiDAR (V2 Pro) |
+| `UDP` | External LiDAR (V2 without built-in LiDAR) |
+
+Example — switching to external laser input:
+
+```ini
+[Laser1]
+angle_step=0.1
+effectiveAngle=270
+for_localization=true
+isMirror=false
+location=1
+max_angle=135
+max_range=45
+min_angle=-135
+name=192.168.8.2
+port=2233
+protocol=UDP
+```
+
+Save the file and reboot:
+
+```bash
+sudo reboot
+```
+
+---
+
+## 9. Start Mapping
+
+### 9.1 Configure Laser and Top-View Camera Extrinsics
+
+Open a browser and navigate to: `http://<V2Pro_IP>:9998/`
+
+Go to **Parameter Config** → **Sensor Calibration Value**.
+
+Configure the following:
+
+- **Laser** → `Front Laser`
+- **Camera** → `Top View Camera`
+
+![Sensor calibration interface](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/09.jpg)
+
+For detailed parameter definitions, refer to the [Parameter Setting Interface](https://github.com/Lanxin-MRDVS/V2Pro-Kit/wiki/V2-Pro-ROS2-Interface#parameter-setting-interface).
+
+### 9.2 Start Mapping
+
+Click **Start Mapping**, then drive the AGV through the warehouse to complete the scan.
+
+https://github.com/user-attachments/assets/2850237c-12d6-49d6-aab2-e6156388cafe
