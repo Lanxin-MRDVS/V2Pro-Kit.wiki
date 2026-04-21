@@ -441,7 +441,7 @@ ros2 topic echo /LxCamera_Module_Error
 **Format:** JSON with two arrays:
 
 - `camera_pose`: [x, y, z, yaw, pitch, roll]
-- `lidar_pose`: [x, y, z, yaw, pitch, roll]
+- `lidar_pose`: [x, y, yaw]
 
 **Configuration File:** Upon successful modification, updates `/home/fr1511b/hontai/params/config_install_FL21500HAF.ini` sections `[Laser1]` and `[Camera1]`.
 
