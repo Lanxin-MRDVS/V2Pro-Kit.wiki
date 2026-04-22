@@ -65,9 +65,9 @@ The video demonstrates upgrading **V2Pro-update-V1.1.000000_260120.bin**. Follow
 
 ## 5. Build in ROS
 
-https://github.com/user-attachments/assets/662081ea-de8b-4210-b2b4-74dce7e43376
-
 ### 5.1 SSH into your ROS node, upload **ros2_v2_1.1.2.zip** to your working directory, and extract the SDK.
+
+https://github.com/user-attachments/assets/662081ea-de8b-4210-b2b4-74dce7e43376
 
 ```bash
 # 1. SSH into the ROS node
