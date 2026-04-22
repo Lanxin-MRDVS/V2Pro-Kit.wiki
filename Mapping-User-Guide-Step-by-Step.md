@@ -54,10 +54,12 @@ https://github.com/user-attachments/assets/120384f1-5982-49e8-bc8f-3937fab06a45
 
 https://github.com/user-attachments/assets/b47ad0b5-d465-40f5-a181-880338bbc9e5
 
-Update with two file:
+Update the two firmware files in sequence, one file at a time:
 
-- **hontai_update_260318_V1.1.1.bin**
-- **V2Pro-update-V1.1.000000_260120.bin**
+1. **V2Pro-update-V1.1.000000_260120.bin**
+2. **hontai_update_260318_V1.1.1.bin**
+
+The video demonstrates upgrading **V2Pro-update-V1.1.000000_260120.bin**. Follow the same procedure to upgrade each file individually.
 
 ---
 
