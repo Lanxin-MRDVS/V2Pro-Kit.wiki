@@ -292,7 +292,7 @@ Content-Type: application/json
 ```json
 {
   "code": 200,
-  "message": "success成功",
+  "message": "success",
   "run_maps": [
     "chejianceshi",
     "pf",
@@ -304,18 +304,21 @@ Content-Type: application/json
 
 ### 3.7 Upload Map Package to Camera
 
-**Request URL**
-`http://{ip}:9998/tool/rob/uploadMapZip2RunMaps`
+**Request URL** `http://{ip}:9998/tool/rob/uploadMapZip2RunMaps`
 
 **Request Parameters**
-`None`
+Content-Type: multipart/form-data
+
+| Required | Parameters | Description |
+| --- | --- | --- |
+| YES | file | Map package file (.zip) |
 
 **Request Example**
 
-```json
-{
-  "url": "http://192.168.2.179:8080/map.zip"
-}
+```bash
+curl -X POST "http://{ip}:9998/tool/rob/uploadMapZip2RunMaps" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@{file_path}"
 ```
 
 **Response Example**
