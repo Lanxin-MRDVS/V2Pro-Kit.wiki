@@ -315,10 +315,24 @@ Content-Type: multipart/form-data
 
 **Request Example**
 
-```bash
-curl -X POST "http://{ip}:9998/tool/rob/uploadMapZip2RunMaps" \
-  -H "Content-Type: multipart/form-data" \
-  -F "file=@{file_path}"
+```json
+{
+  "method": "POST",
+  "url": "http://{ip}:9998/tool/rob/uploadMapZip2RunMaps",
+  "headers": {
+    "Content-Type": "multipart/form-data"
+  },
+  "body": {
+    "type": "multipart/form-data",
+    "parameters": [
+      {
+        "name": "file",
+        "type": "file",
+        "value": "C:/Users/user/Desktop/tmp.zip"
+      }
+    ]
+  }
+}
 ```
 
 **Response Example**
@@ -336,13 +350,16 @@ curl -X POST "http://{ip}:9998/tool/rob/uploadMapZip2RunMaps" \
 `http://{ip}:9998/tool/rob/downloadVisiomWithLaserMap`
 
 **Request Parameters**
-`None`
+
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| `name`    | string | Yes      | Map name    |
 
 **Request Example**
 
 ```json
 {
-  "url": "http://192.168.2.179:8080/map.zip"
+  "name": "map_name"
 }
 ```
 
@@ -351,7 +368,7 @@ curl -X POST "http://{ip}:9998/tool/rob/uploadMapZip2RunMaps" \
 ```json
 {
   "code": 200,
-  "message": "success"
+  "message": "map_name.zip"
 }
 ```
 
