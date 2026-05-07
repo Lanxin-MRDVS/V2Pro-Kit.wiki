@@ -19,7 +19,7 @@
   - [7.3 Configure Auto-Start on Boot](#73-configure-auto-start-on-boot)
 - [8. Option: Configure External LiDAR Input (V2 Without Built-in LiDAR)](#8-option-configure-external-lidar-input-v2-without-built-in-lidar)
 - [9. Mapping](#9-mapping)
-  - [9.1 Configure Laser and Top-View Camera Extrinsics](#91-configure-laser-and-top-view-camera-extrinsics)
+  - [9.1 Configure Laser and Ceiling-forward Camera Extrinsics](#91-configure-laser-and-ceiling-forward-camera-extrinsics)
   - [9.2 Start Mapping](#92-start-mapping)
   - [9.3 Relocate](#93-relocate)
 
@@ -244,7 +244,7 @@ sudo reboot
 
 ## 9. Mapping
 
-### 9.1 Configure Laser and Top-View Camera Extrinsics
+### 9.1 Configure Laser and Ceiling-forward Camera Extrinsics
 
 Open a browser and navigate to: `http://<V2Pro_IP>:9998/`
 
@@ -253,7 +253,7 @@ Go to **Parameter Config** → **Sensor Calibration Value**.
 Configure the following:
 
 - **Laser** → `Front Laser`
-- **Camera** → `Top View Camera`
+- **Camera** → `Ceiling-forward Camera`
 
 ![Sensor calibration interface](https://pub-f1dc758884b94eaba9d8c5d3d7575b62.r2.dev/v2/09.jpg)
 
