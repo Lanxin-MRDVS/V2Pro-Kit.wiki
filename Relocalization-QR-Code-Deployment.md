@@ -70,7 +70,7 @@ Mounting height and QRcode size must satisfy the following constraints:
 |          7          |             70              |              56               |
 |         > 8         |             80              |              64               |
 
-![qrcode size](https://github.com/Lanxin-MRDVS/V2Pro-Kit/blob/84e18659c763c23469907c51efa18a513268c92c/img/qrcode_size.jpg)
+![qrcode size](https://github.com/Lanxin-MRDVS/V2Pro-Kit/blob/f262f916b56544ada800a52c4cc7764a7adc6905/img/qrcode_size.jpg)
 
 **Note**: The attached QR code files include a white margin zone. The actual code area (dark modules) equals 80% of the file dimensions. Scale accordingly when printing.
 
