@@ -61,13 +61,17 @@ Mounting height and QRcode size must satisfy the following constraints:
 
 **Relative Height**: The vertical distance from the camera to the QRcode plane.
 
-| Relative Height (m) | Tag Size (cm) |
-| :-----------------: | :-----------: |
-|         < 3         |      30       |
-|          4          |      40       |
-|          5          |      50       |
-|          6          |      60       |
-|          7          |      70       |
-|         > 8         |      80       |
+| Relative Height (m) | Tag Size Include Margin(cm) | Tag Size Pure Black Block(cm) |
+| :-----------------: | :-------------------------: | :---------------------------: |
+|         < 3         |             30              |              24               |
+|          4          |             40              |              32               |
+|          5          |             50              |              40               |
+|          6          |             60              |              48               |
+|          7          |             70              |              56               |
+|         > 8         |             80              |              64               |
 
-**Example**: If a forklift-mounted camera is 2 m above ground, and the tag is mounted at 4 m height, the relative height is 2 m, requiring a 30 cm tag.
+![qrcode size](https://github.com/Lanxin-MRDVS/V2Pro-Kit/blob/84e18659c763c23469907c51efa18a513268c92c/img/qrcode_size.jpg)
+
+**Note**: The attached QR code files include a white margin zone. The actual code area (dark modules) equals 80% of the file dimensions. Scale accordingly when printing.
+
+**Example**: If a forklift-mounted camera is 2 m above ground, and the tag is mounted at 4 m height, the relative height is 2 m, requiring a 30 cm tag (actual code area dimension is 24cm).
