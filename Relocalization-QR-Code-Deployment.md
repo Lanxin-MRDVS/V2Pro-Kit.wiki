@@ -63,12 +63,12 @@ Mounting height and QRcode size must satisfy the following constraints:
 
 | Relative Height (m) | Tag Size Include Margin(cm) | Tag Size Pure Black Block(cm) |
 | :-----------------: | :-------------------------: | :---------------------------: |
-|         < 3         |             30              |              24               |
-|          4          |             40              |              32               |
-|          5          |             50              |              40               |
-|          6          |             60              |              48               |
-|          7          |             70              |              56               |
-|         > 8         |             80              |              64               |
+|         < 3         |             37.5            |              30               |
+|          4          |             50              |              40               |
+|          5          |             62.5            |              50               |
+|          6          |             75              |              60               |
+|          7          |             87.5            |              70               |
+|         > 8         |             100             |              80               |
 
 ![qrcode size](https://github.com/user-attachments/assets/5ccd16d7-45b7-4672-90e0-7f0b3c0cefb0)
 
