@@ -58,11 +58,11 @@ Save the file and reboot
 
 ## 6. Mapping
 
-### 9.1 Open Web Interface
+### 6.1 Open Web Interface
 
 Open a browser and navigate to: `http://<B2_Board_IP>:9998/`
 
-### 9.2 Start Mapping
+### 6.2 Start Mapping
 
 Click **Start Mapping**, then drive the AGV through the warehouse to complete the scan. After complete, click **End Mapping**
 
@@ -70,13 +70,13 @@ https://github.com/user-attachments/assets/2850237c-12d6-49d6-aab2-e6156388cafe
 
 Click **Map Managerment** and select the map you need.
 
-### 9.3 Relocate
+### 6.3 Relocate
 
 Click Relocate. Use the mouse to roughly align the AGV's scan data with the map.
 
 https://github.com/user-attachments/assets/01d4cfae-93c1-4ae1-81d1-fb4f2cd19049
 
-### 9.3 Download Map and LiDAR Source File
+### 6.4 Download Map and LiDAR Source File
 
 SSH to B2 Board, then navigate to the map directory.
 
