@@ -35,7 +35,7 @@ The V2 PRO supports an MQTT protocol for pose telemetry, map and localization st
  
 ## 1. Architecture
  
-The MQTT Broker is the server; both the Driver and client applications are MQTT clients. It is recommended to deploy Mosquitto on the robot itself: the Driver connects to `127.0.0.1:1883`, and clients connect to port 1883 on the robot's IP. The Broker may also be deployed on a customer server, as long as both the robot and the client can reach it. The Driver does not implement a Broker itself and does not listen on a custom MQTT service port.
+The MQTT Broker, Mosquitto, is the server; both the Driver and client applications are MQTT clients. It is recommended to deploy Mosquitto on the robot itself: the Driver connects to `127.0.0.1:1883`, and clients connect to port 1883 on the robot's IP. The Broker may also be deployed on a customer server, as long as both the robot and the client can reach it. The Driver does not implement a Broker itself and does not listen on a custom MQTT service port.
  
 The Driver uses a Last Will message. After an unexpected disconnect, the Broker updates the retained `availability` state to `offline`.
  
