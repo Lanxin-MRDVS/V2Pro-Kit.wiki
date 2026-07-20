@@ -5,7 +5,8 @@ The V2 PRO supports an MQTT protocol for pose telemetry, map and localization st
 ---
  
 ## Table of Contents
- 
+
+0. [Key Concepts](#0-key-concepts)
 1. [Architecture](#1-architecture)
 2. [Driver Configuration](#2-driver-configuration)
    * [Broker Deployment](#21-broker-deployment)
@@ -32,7 +33,59 @@ The V2 PRO supports an MQTT protocol for pose telemetry, map and localization st
 9. [Error Codes](#9-error-codes)
 10. [Usage Examples](#10-usage-examples)
 ---
+
+## 0. Key Concepts
  
+Before diving into the individual interfaces, it helps to understand a few concepts that run through the whole document — the topics, request/response format, and everything after this section will make much more sense once these are clear.
+ 
+### 0.1 What is MQTT
+ 
+MQTT is a lightweight publish/subscribe messaging protocol, commonly used for communication between IoT devices, robots, and backend systems. Unlike HTTP's "one asks, one answers" request/response model, MQTT has no concept of "A sends a message directly to B." Instead, every device connects to a central server (the Broker). Whoever wants to send a message "publishes" it to an address (a topic), and whoever wants to receive messages "subscribes" to that topic; the Broker forwards published messages to all current subscribers. The benefit of this model is that senders and receivers never need to know each other's address — they only need to agree on a topic name — which makes it well suited to scenarios where a single device is monitored by multiple clients at once.
+ 
+### 0.2 Broker and Mosquitto
+ 
+The Broker is the "central server" described above — the actual server side of an MQTT deployment. It receives messages from every client and forwards them according to subscriptions. Both the Driver and client applications are just clients of the Broker; they never connect to each other directly.
+ 
+Mosquitto is an open-source MQTT Broker implementation maintained by the Eclipse Foundation, and one of the most widely used lightweight MQTT servers today. This document recommends deploying Mosquitto directly on the robot itself, running as a persistent system service. The Driver does not implement Broker functionality on its own; like the client, it must connect to this independently deployed Mosquitto instance in order to communicate.
+ 
+### 0.3 Publish/Subscribe and Topics
+ 
+Publishing means sending a message to an address; subscribing means registering interest in "I want to receive messages sent to this address." That address is the topic — a `/`-delimited string path that essentially acts as the message's "channel name." For example, `hontai/v1/robots/robot-001/telemetry/pose` is the topic dedicated to robot `robot-001`'s pose data; anyone subscribed to it continuously receives that robot's pose updates. Section 3 lists every topic used by this protocol.
+ 
+### 0.4 QoS (Quality of Service)
+ 
+QoS determines how reliably a message is delivered. MQTT defines three levels:
+ 
+- QoS 0: at most once. No delivery guarantee and no retransmission. Fastest and lowest overhead, suitable for high-frequency data like IMU readings where losing an occasional message doesn't matter.
+- QoS 1: at least once. The Broker and receiver acknowledge each other, but network jitter can cause duplicate deliveries (this protocol's idempotency design exists specifically to handle such duplicates).
+- QoS 2: exactly once. The highest reliability but with the most handshake overhead; not used by this protocol.
+In this protocol, state and event topics are fixed at QoS 1, while the QoS for requests, responses, and file chunks is determined by the `mqtt.qos` configuration setting.
+ 
+### 0.5 Retain and Last Will
+ 
+A retained message is one the Broker caches as the last message published to a given topic. Afterward, whenever a new client subscribes to that topic — no matter when — it immediately receives this cached message, without waiting for the next real update. This is useful for "current state" data such as `state/map` or `availability`: a client can learn the current map and online status the moment it subscribes, rather than waiting for the next state change.
+ 
+A Last Will is a message a client registers in advance when connecting to the Broker; the Broker publishes it on the client's behalf only if that client disconnects **unexpectedly** (not through a normal, graceful disconnect). The Driver uses this mechanism to automatically report going offline: when the Driver connects to the Broker, it registers "if I disconnect unexpectedly, set `availability` to `offline`." If the Driver actually drops off the network, the Broker automatically publishes that `offline` message, so clients don't need to implement their own timeout detection.
+ 
+### 0.6 client_id
+ 
+`client_id` is an identifier each client connecting to the Driver chooses for itself (1 to 64 characters of letters, digits, `_`, `-`), used to distinguish "whose request/response this is" within topic paths, such as `requests/{client_id}/...` and `responses/{client_id}`. Think of it as the client's "house number": the Driver uses it to deliver responses and task results precisely to the client that made the request, rather than broadcasting to everyone. It is purely a routing identifier, not an authentication mechanism — actual authentication is handled by the Broker's account credentials and ACLs.
+ 
+### 0.7 schema
+ 
+`schema` is a field present in every JSON message, used to mark "what type and version of data structure this message is." The format is consistently `hontai.<data type>.v<version number>`, e.g. `hontai.request.v1`, `hontai.pose.v1`. It functions like a "format label" attached to the message: a client parsing a message can check the schema field first to confirm it recognizes this structure before parsing further fields. When the protocol evolves, a new version can use a new schema like `v2` to distinguish itself, so older clients won't misparse messages just because fields changed. For request messages, the Driver also validates that the schema is `hontai.request.v1` and rejects the request outright if it isn't (`1001 INVALID_SCHEMA`), so this field doubles as a validation gate.
+ 
+### 0.8 request_id and Idempotency
+ 
+`request_id` is a string the client generates itself and includes in the request JSON (1 to 128 characters of letters, digits, `_`, `-`), used to identify "which specific request this is." It is not assigned by the Driver — the client decides its value itself, as long as it's a valid format and stays unchanged across retries.
+ 
+This exists because MQTT at QoS 1/2 can deliver the same message more than once; without handling this, a "map switch" request being executed twice could cause problems. The Driver's solution is to treat `client_id + request_id` as the "idempotency key" for a request: as long as the request content (the full JSON bytes) for the same key is identical to the previous attempt, the Driver simply resends the previous response instead of executing the operation again. This property is called idempotency — performing an operation once, or being asked to perform it multiple times with the same key, produces the same effect.
+ 
+### 0.9 What is the Driver
+ 
+The Driver is a software service process running on the V2 Pro camera/robot itself — not a hardware driver in the operating-system sense. Its role is the middle layer between business logic and the external communication protocols: on one side it acts as an MQTT client connected to the Broker (while also exposing HTTP and UDP protocol entry points), and on the other it interfaces with the product's internal "framework" module, which actually performs SLAM localization and mapping. Requests from clients (querying pose, switching maps, relocalizing, etc.) first pass through the Driver for parameter validation, idempotency deduplication, and queuing, before being forwarded to the framework for actual execution. Once the framework finishes, the Driver wraps the result into the response or task terminal state defined by the protocol and publishes it back to the corresponding topic.
+ 
+
 ## 1. Architecture
  
 The MQTT Broker, Mosquitto, is the server; both the Driver and client applications are MQTT clients. It is recommended to deploy Mosquitto on the robot itself: the Driver connects to `127.0.0.1:1883`, and clients connect to port 1883 on the robot's IP. The Broker may also be deployed on a customer server, as long as both the robot and the client can reach it. The Driver does not implement a Broker itself and does not listen on a custom MQTT service port.
