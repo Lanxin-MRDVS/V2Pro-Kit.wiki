@@ -31,14 +31,14 @@ The system automatically determines physical tag dimensions and calculates pose 
 
 ### Current operating conditions
 
-Aligned with [White Paper V1.1](https://github.com/Lanxin-MRDVS/V2Pro-Kit/blob/main/downloads/knowledge-community/v2pro-whitepaper-v1.1/MRDVS_V2Pro_White_Paper_v1_1.pdf):
+Deployment rules below are retained from the existing deployment guide; recovery timing is updated from [White Paper V2.1 (2026-12-08)](https://github.com/Lanxin-MRDVS/V2Pro-Kit/blob/main/downloads/knowledge-community/v2pro-whitepaper-v2.1/White%20Paper_Infrastructure-Free%20RTLS%20for%20AGVs%2C%20AMRs%20%26%20Beyond%20by%20MRDVS_v2.1_20261208%281%29.pdf):
 
 - Typical environments use natural features; QR assistance does not make a 30 m corridor or a completely featureless open center suitable for mapping/localization.
 - Tags must be mapped, fixed, fully visible and printed at original size with the complete white border. Use a toner-based laser printer, not an inkjet printer.
 - Install one tag per intersection. No two tags may appear in the camera view at the same time.
 - Travel below 8 km/h within the detection area; the stated detection range is 10 m, subject to deployment conditions.
 - A recognized mapped tag selects its associated map and restores localization without a manual restart. Verify position, heading, status and timestamps afterward.
-- The specified relocalization time is 4 s; this differs from the 40 s power-on-to-localization time.
+- QR-code-assisted relocalization takes approximately 0.2 s after detection under suitable conditions. Power-on to first localization takes approximately 40 s; manual map-based recovery depends on operator proficiency.
 
 
 Install tags before their locations are captured in the map. Use incremental mapping to update moved tags or add new tags.
