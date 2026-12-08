@@ -1,6 +1,6 @@
 # V2 Pro ROS1 Interface Documentation
 
-V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases) file name `V2_ROS_SDK.zip`. The following interface specifications and usage guidelines reference this demo program.
+Download [ros1.zip](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases/download/V2-Pro-V1.3.0/ros1.zip), supplied with V1.3.0. Extracted workspace: `V2-ROS-SDK-service`; package: `src/lx_camera_ros`. Paths and launch examples below were checked against the supplied source on 2026-12-08; this documentation review did not run a device integration test.
 
 ---
 
@@ -64,7 +64,7 @@ V2 Pro provides a ROS1 demo package `src/lx_camera_ros`, [download link](https:/
 
 #### 1. System Requirements
 
-The SDK requires Ubuntu 18.03 LTS or later to run properly.
+The supplied package records an Ubuntu 18.04 / ROS Melodic x86_64 Docker build. Other distributions and architectures require separate build validation.
 
 #### 2. Install Qt5
 
@@ -81,7 +81,7 @@ Download the source code from the [official libzip website](https://libzip.org/d
 
 #### 4. Build the ROS Package
 
-Navigate to the `/V2_ROS_SDK` directory (same level as `/src`) and run:
+Navigate to the `/V2-ROS-SDK-service` directory (same level as `/src`) and run:
 
 ```bash
 catkin_make
@@ -93,19 +93,7 @@ To establish ROS communication between the host machine and the camera, configur
 
 **Host Machine Setup**
 
-Configure the target device IP in the ROS parameter file:
-
-```bash
-cd ~/V2_ROS_SDK/config/ # The ROS SDK path
-vim lx_localization_params.yaml
-```
-
-Set the device connection parameters:
-
-```yaml
-ip: "192.168.100.xxx"    # Device IP address
-port: "8001"             # Device ROS port
-```
+The localization executable reads ROS parameters; this delivery does not contain a workspace-root `config/lx_localization_params.yaml`. Set the actual device IP and port through private parameters when starting the node (see Execution), or configure the localization launch file in `src/lx_camera_ros/launch/`. Do not reuse example IPs, map names or extrinsics without adapting them to the installation.
 
 **Device Web Interface Setup**
 
@@ -146,18 +134,16 @@ Configure the host machine IP on the camera:
 Send a test command via service call:
 
 ```bash
-source install/setup.bash
-ros service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
+source devel/setup.bash
+rosservice call /lx_localization_node/LxCamera_GetCurMapname_srv "{
     get_cur_mapname: true
 }"
-requester: making request: lx_camera_ros.srv.LxGetmapname_Request(get_cur_mapname=True)
 ```
 
 **Expected Response:**
 
 ```text
-response:
-lx_camera_ros.srv.LxGetmapname_Response(mapname='map1')
+mapname: "map1"
 ```
 
 A valid return value (e.g., `mapname='map1'`) confirms the host can successfully send commands to the camera.
@@ -170,15 +156,15 @@ A valid return value (e.g., `mapname='map1'`) confirms the host can successfully
 
 **Prerequisites for Testing:** Power on the camera (wait 30 seconds for the internal program to start), then launch the ROS SDK node.
 
-Launch the system:
+Start `roscore` in another terminal, then launch the localization node. Replace the IP and port with the installed device configuration:
 
 ```bash
 # Navigate to workspace and source
-cd ~/V2_ROS_SDK
+cd ~/V2-ROS-SDK-service
 source devel/setup.bash
 
 # Run the node
-rosrun lx_camera_ros lx_camera_ros_node
+rosrun lx_camera_ros lx_localization_node _ip:=192.168.100.201 _port:=8001
 ```
 
 ---
@@ -218,7 +204,7 @@ rosrun lx_camera_ros lx_camera_ros_node
 
 ```bash
 # Navigate to workspace and source
-cd ~/V2_ROS_SDK
+cd ~/V2-ROS-SDK-service
 source devel/setup.bash
 
 # Start mapping
@@ -322,7 +308,7 @@ rostopic echo /lx_localization_node/LxCamera_LocationResult
 
 ```bash
 # Navigate to workspace and source
-cd ~/V2_ROS_SDK
+cd ~/V2-ROS-SDK-service
 source devel/setup.bash
 
 rostopic pub -1 /lx_localization_node/LxCamera_SwitchMap std_msgs/String "for"
@@ -384,7 +370,7 @@ pose:
 
 ```bash
 # Navigate to workspace and source
-cd ~/V2_ROS_SDK
+cd ~/V2-ROS-SDK-service
 source devel/setup.bash
 
 rostopic pub -1 /lx_localization_node/LxCamera_DownloadMap std_msgs/String "/home/zsure/LANXIN,TEST_999"
@@ -455,7 +441,7 @@ rostopic echo /lx_localization_node/LxCamera_Module_Error
 
 ```bash
 # Navigate to workspace and source
-cd ~/V2_ROS_SDK
+cd ~/V2-ROS-SDK-service
 source devel/setup.bash
 
 rostopic pub -1 /lx_localization_node/LxCamera_SetParam std_msgs/String "11,11,10.2,11.2,12.2,13.2,2,2,2"
@@ -522,7 +508,7 @@ twist:
 
 ```bash
 # Navigate to workspace and source
-cd ~/V2_ROS_SDK
+cd ~/V2-ROS-SDK-service
 source devel/setup.bash
 
 rostopic pub -1 /lx_localization_node/LxCamera_UploadMapZip std_msgs/String "/home/fr1511b/map.zip"

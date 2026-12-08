@@ -29,7 +29,19 @@ The system automatically determines physical tag dimensions and calculates pose 
 
 ## 2. Deployment Methods
 
-QR code deployment **must be before mapping operations**.
+### Current operating conditions
+
+Aligned with [White Paper V1.1](https://github.com/Lanxin-MRDVS/V2Pro-Kit/blob/main/downloads/knowledge-community/v2pro-whitepaper-v1.1/MRDVS_V2Pro_White_Paper_v1_1.pdf):
+
+- Typical environments use natural features; QR assistance does not make a 30 m corridor or a completely featureless open center suitable for mapping/localization.
+- Tags must be mapped, fixed, fully visible and printed at original size with the complete white border. Use a toner-based laser printer, not an inkjet printer.
+- Install one tag per intersection. No two tags may appear in the camera view at the same time.
+- Travel below 8 km/h within the detection area; the stated detection range is 10 m, subject to deployment conditions.
+- A recognized mapped tag selects its associated map and restores localization without a manual restart. Verify position, heading, status and timestamps afterward.
+- The specified relocalization time is 4 s; this differs from the 40 s power-on-to-localization time.
+
+
+Install tags before their locations are captured in the map. Use incremental mapping to update moved tags or add new tags.
 
 ### 2.1 Mounting Methods
 

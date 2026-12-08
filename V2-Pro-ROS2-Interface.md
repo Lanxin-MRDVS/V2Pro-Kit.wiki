@@ -1,6 +1,6 @@
 # V2 Pro ROS2 Interface Documentation
 
-V2 Pro provides a ROS2 demo package `lx_camera_ros2_ws`, [download link](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases) file name `lx_camera_ros2_ws.zip `. The following interface specifications and usage guidelines reference this demo program. Note that most of ROS2 interfaces correspond one-to-one with ROS1 interfaces.
+Download [ros2.zip](https://github.com/Lanxin-MRDVS/V2Pro-Kit/releases/download/V2-Pro-V1.3.0/ros2.zip), supplied with V1.3.0. Extracted workspace: `ROS2_Laser_UDP_SDK`; ROS package: `lx_camera_ros`. Build and interface names below were checked against the supplied source on 2026-12-08; no hardware integration test was performed during this review.
 
 ---
 
@@ -75,10 +75,13 @@ Download the source code from the [official libzip website](https://libzip.org/d
 
 #### 3. Build the ROS2 Package
 
-Navigate to the `/lx_camera_ros2_ws` directory and run:
+Navigate to the `/ROS2_Laser_UDP_SDK` directory and run:
 
 ```bash
-./build.sh  # For ROS2 versions
+bash build.sh
+source install/setup.bash
+# Optional: build and run package tests
+# bash build.sh --test
 ```
 
 ### 4. Network Configuration
@@ -90,7 +93,7 @@ To establish ROS communication between the host machine and the camera, configur
 Configure the target device IP in the ROS parameter file:
 
 ```bash
-cd ~/lx_camera_ros2_ws/config/ # The ROS SDK path
+cd ~/ROS2_Laser_UDP_SDK/src/lx_camera_ros/config/
 vim lx_localization_params.yaml
 ```
 
@@ -123,7 +126,9 @@ Configure the host machine IP on the camera:
    
    ```bash
    cd <ROS_SDK_PATH>
-   ./start.sh
+   cd ~/ROS2_Laser_UDP_SDK
+source install/setup.bash
+ros2 launch lx_camera_ros lx_bringup.launch.py config_file:="$PWD/src/lx_camera_ros/config/lx_localization_params.yaml"
    ```
 2. Confirm successful connection by checking for periodic status messages:
    
@@ -160,7 +165,7 @@ A valid return value (e.g., `mapname='map1'`) confirms the host can successfully
 
 ## Execution
 
-> **Note:** If the YAML configuration file is modified, recompilation is required for changes to take effect.
+> The supplied source targets ROS 2 Humble. Configure the actual device IP, ports, local map paths, mode and extrinsics. The default receive ports are 8987 (business data) and 8988 (laser UDP). If you edit source configuration after building, pass its absolute path with `config_file` as below, or rebuild to refresh the installed copy.
 
 Launch the system:
 
@@ -204,7 +209,7 @@ Launch the system:
 
 ```bash
 # Navigate to workspace and source
-cd ~/lx_camera_ros2_ws
+cd ~/ROS2_Laser_UDP_SDK
 source install/setup.bash
 
 # Start mapping
@@ -308,7 +313,7 @@ ros2 topic echo /LxCamera_LocationResult
 
 ```bash
 # Navigate to workspace and source
-cd ~/lx_camera_ros2_ws
+cd ~/ROS2_Laser_UDP_SDK
 source install/setup.bash
 
 ros2 topic pub -1 /LxCamera_SwitchMap std_msgs/msg/String "{data: 'map_name'}"
@@ -383,7 +388,7 @@ ros2 topic pub -1 /LxCamera_UploadReloc geometry_msgs/msg/PoseWithCovarianceStam
 
 ```bash
 # Navigate to workspace and source
-cd ~/lx_camera_ros2_ws
+cd ~/ROS2_Laser_UDP_SDK
 source install/setup.bash
 
 ros2 topic pub -1 /LxCamera_DownloadMap std_msgs/msg/String "{data: '/home/user/LANXIN\,map_name'}"
@@ -449,7 +454,7 @@ ros2 topic echo /LxCamera_Module_Error
 
 ```bash
 # Navigate to workspace and source
-cd ~/lx_camera_ros2_ws
+cd ~/ROS2_Laser_UDP_SDK
 source install/setup.bash
 
 ros2 topic pub -1 /LxCamera_SetParam std_msgs/msg/String "{data: '{\"camera_pose\": [11, 11, 10.2, 11.2, 12.2, 13.2], \"lidar_pose\": [2, 2, 2, 2, 2, 2]}'}"
@@ -501,7 +506,7 @@ bool result      # Operation result: true = success, false = failure
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_Mapping_srv lx_camera_ros2_ws/srv/LxMapping "{
+ros2 service call /LxCamera_Mapping_srv lx_camera_ros/srv/LxMapping "{
   status: true,
   mapname: 'test_map'
 }"
@@ -524,7 +529,7 @@ bool state          # Exit mapping state: true = success, false = failure
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_ExitMapping_srv lx_camera_ros2_ws/srv/LxCameraExitMappingSrv "{
+ros2 service call /LxCamera_ExitMapping_srv lx_camera_ros/srv/LxExitMapping "{
   exit_mapping: true
 }"
 ```
@@ -549,7 +554,7 @@ bool result       # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_IncMapping_srv lx_camera_ros2_ws/srv/LxCameraMappingSrv "{
+ros2 service call /LxCamera_IncMapping_srv lx_camera_ros/srv/LxMapping "{
   status: true,
   mapname: 'test_map'
 }"
@@ -574,7 +579,7 @@ bool result        # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_UploadReloc_srv lx_camera_ros2_ws/srv/LxUploadReloc "{
+ros2 service call /LxCamera_UploadReloc_srv lx_camera_ros/srv/LxUploadReloc "{
   pose: {
     header: {
       stamp: {
@@ -627,7 +632,7 @@ bool result       # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_SwitchMap_srv lx_camera_ros2_ws/srv/LxSwitchMap "{
+ros2 service call /LxCamera_SwitchMap_srv lx_camera_ros/srv/LxSwitchMap "{
   mapname: 'target_map_name'
 }"
 ```
@@ -651,7 +656,7 @@ string map_name        # Current active map name
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros2_ws/srv/LxGetmapname "{
+ros2 service call /LxCamera_GetCurMapname_srv lx_camera_ros/srv/LxGetmapname "{
   get_cur_mapname: true
 }"
 ```
@@ -673,7 +678,7 @@ string[] map_list   # Array of available map names
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_GetMapList_srv lx_camera_ros2_ws/srv/LxGetmaplist "{
+ros2 service call /LxCamera_GetMapList_srv lx_camera_ros/srv/LxGetmaplist "{
   get_map_list: true
 }"
 ```
@@ -695,7 +700,7 @@ bool result       # Deletion success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_EraseMap_srv lx_camera_ros2_ws/srv/LxCameraEraseMapSrv "{
+ros2 service call /LxCamera_EraseMap_srv lx_camera_ros/srv/LxEraseMap "{
   map_name: 'test_map_name'
 }"
 ```
@@ -718,7 +723,7 @@ bool result        # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_DownloadMap_srv lx_camera_ros2_ws/srv/LxCameraDownloadMapSrv "{
+ros2 service call /LxCamera_DownloadMap_srv lx_camera_ros/srv/LxDownloadMap "{
   mapname: 'target_map_name',
   save_path: '/home/fr1511b/TEST_Path'
 }"
@@ -742,7 +747,7 @@ bool result        # Operation success status
 **Example Command:**
 
 ```bash
-ros2 service call /LxCamera_DownloadHeatMap_srv lx_camera_ros2_ws/srv/LxCameraDownloadMapSrv "{
+ros2 service call /LxCamera_DownloadHeatMap_srv lx_camera_ros/srv/LxDownloadMap "{
   map_name: 'test_map_name',
   save_path: '/home/fr1511b/TEST_Path'
 }"
